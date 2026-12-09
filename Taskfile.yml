@@ -1,0 +1,100 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task: build
+
+  build:
+    desc: Build the release desktop app
+    cmds:
+      - task: camera:audio:build
+      - cargo build --release --bin haven
+
+  run:
+    desc: Run the desktop app in development mode
+    cmds:
+      - task: camera:audio:build
+      - cargo run --bin haven
+
+  install:
+    desc: Build and install Haven.app in /Applications with private user configuration
+    platforms: [darwin]
+    cmds:
+      - task: build
+      - python3 tools/install_macos.py
+
+  icons:
+    desc: Regenerate the macOS app icon from assets/HavenIcon.svg (requires ImageMagick)
+    platforms: [darwin]
+    cmds:
+      - sh tools/generate_icon.sh
+
+  android:build:
+    desc: Build the native ARMv7 app for the legacy nursery tablet
+    platforms: [darwin]
+    cmds:
+      - python3 tools/android.py build
+
+  android:install:
+    desc: Build and deploy Haven with private LAN configuration to the nursery tablet
+    platforms: [darwin]
+    cmds:
+      - task: android:build
+      - python3 tools/android.py install
+
+  camera:audio:build:
+    desc: Build the local Tuya microphone activation helper (Go 1.26.2 or newer)
+    sources:
+      - tools/camera-audio/*.go
+      - tools/camera-audio/go.*
+    generates:
+      - target/haven-camera-audio
+    cmds:
+      - '{{.HAVEN_GO | default "go"}} build -C tools/camera-audio -o ../../target/haven-camera-audio .'
+
+  camera:audio:test:
+    desc: Test LAN audio helper configuration validation
+    cmds:
+      - '{{.HAVEN_GO | default "go"}} test -C tools/camera-audio ./...'
+
+  check:
+    desc: Check formatting and compile all targets
+    cmds:
+      - cargo fmt --check
+      - cargo check --all-targets --all-features
+
+  test:
+    desc: Run domain, camera connector and Rune interaction tests
+    cmds:
+      - cargo test --all-features
+
+  test:domain:
+    desc: Run domain tests without downloading dependencies
+    cmds:
+      - mkdir -p target
+      - rustc --edition 2024 -D warnings --test src/lib.rs -o target/haven-domain-tests
+      - ./target/haven-domain-tests
+
+  camera:probe:
+    desc: Check first-camera Tuya authentication and signaling configuration without receiving media
+    cmds:
+      - cargo run --no-default-features --features camera --bin haven-camera-probe
+
+  test:camera:
+    desc: Run camera configuration and Tuya protocol checks without the UI
+    cmds:
+      - cargo test --no-default-features --features camera
+
+  preview:
+    desc: Render the full-app home and baby-mode preview scenes
+    cmds:
+      - cargo run --bin haven -- --snap target/home.png
+      - cargo run --bin haven -- --scene baby --size 1280x800 --snap target/baby.png
+      - cargo run --bin haven -- --scene focus --size 1280x800 --snap target/focus.png
+      - cargo run --bin haven -- --scene unlock --size 1280x800 --snap target/unlock.png
+
+  preview:cpu:
+    desc: Render brand previews without a GPU
+    cmds:
+      - cargo test --lib render_brand_previews -- --ignored

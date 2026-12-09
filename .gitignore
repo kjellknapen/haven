@@ -1,0 +1,8 @@
+/target/
+/android/native/target/
+/.task/
+/.cargo-cache/
+/.context/
+/private/
+.DS_Store
+__pycache__/

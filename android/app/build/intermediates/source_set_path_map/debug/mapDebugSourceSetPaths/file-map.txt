@@ -1,0 +1,7 @@
+be.kjellknapen.haven.app-pngs-0 /Users/kjellknapen/code/haven/android/app/build/generated/res/pngs/debug
+be.kjellknapen.haven.app-resValues-1 /Users/kjellknapen/code/haven/android/app/build/generated/res/resValues/debug
+be.kjellknapen.haven.app-packageDebugResources-2 /Users/kjellknapen/code/haven/android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+be.kjellknapen.haven.app-packageDebugResources-3 /Users/kjellknapen/code/haven/android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+be.kjellknapen.haven.app-debug-4 /Users/kjellknapen/code/haven/android/app/build/intermediates/merged_res/debug/mergeDebugResources
+be.kjellknapen.haven.app-debug-5 /Users/kjellknapen/code/haven/android/app/src/debug/res
+be.kjellknapen.haven.app-main-6 /Users/kjellknapen/code/haven/android/app/src/main/res

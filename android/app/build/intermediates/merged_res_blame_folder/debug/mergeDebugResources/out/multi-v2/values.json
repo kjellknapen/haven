@@ -1,0 +1,43 @@
+{
+    "logs": [
+        {
+            "outputFile": "be.kjellknapen.haven.app-mergeDebugResources-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "/Users/kjellknapen/code/haven/android/app/src/main/res/values/colors.xml",
+                    "from": {
+                        "startLines": "5,6,4,2,3",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "205,258,157,55,104",
+                        "endColumns": "52,52,47,48,52",
+                        "endOffsets": "253,306,200,99,152"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,108,161,209,258",
+                        "endColumns": "52,52,47,48,52",
+                        "endOffsets": "103,156,204,253,306"
+                    }
+                },
+                {
+                    "source": "/Users/kjellknapen/code/haven/android/app/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "3,2",
+                        "startColumns": "4,4",
+                        "startOffsets": "98,55",
+                        "endColumns": "71,42",
+                        "endOffsets": "165,93"
+                    },
+                    "to": {
+                        "startLines": "7,8",
+                        "startColumns": "4,4",
+                        "startOffsets": "311,383",
+                        "endColumns": "71,42",
+                        "endOffsets": "378,421"
+                    }
+                }
+            ]
+        }
+    ]
+}

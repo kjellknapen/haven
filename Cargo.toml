@@ -1,0 +1,51 @@
+[package]
+name = "haven"
+version = "0.1.0"
+edition = "2024"
+publish = false
+default-run = "haven"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "haven"
+path = "src/main.rs"
+required-features = ["ui"]
+
+[[bin]]
+name = "haven-camera-probe"
+path = "src/camera_probe.rs"
+required-features = ["camera"]
+
+[features]
+default = ["ui"]
+ui = ["dep:rune", "dep:time", "camera"]
+camera = ["dep:cpal", "dep:hex", "dep:libwebrtc", "dep:md5", "dep:rand", "dep:reqwest", "dep:rsa", "dep:rumqttc", "dep:serde", "dep:serde_json", "dep:tokio", "dep:tokio-stream", "dep:uuid"]
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3", optional = true }
+time = { version = "0.3.55", features = ["local-offset"], optional = true }
+cpal = { version = "0.17.3", optional = true }
+libwebrtc = { version = "0.5.0", optional = true }
+tokio-stream = { version = "0.1", optional = true }
+hex = { version = "0.4", optional = true }
+md5 = { version = "0.7", optional = true }
+rand = { version = "0.8", optional = true }
+reqwest = { version = "0.12", features = ["json", "cookies"], optional = true }
+rsa = { version = "0.9", features = ["pem"], optional = true }
+rumqttc = { version = "0.25", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+tokio = { version = "1", features = ["sync", "time", "rt-multi-thread", "macros", "process", "io-util"], optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+
+[patch.crates-io]
+winit = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "e08594ce74a1e9100e5842ab44be0ec5794a76c3" }

@@ -1,0 +1,75 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="be.kjellknapen.haven"
+4    android:versionCode="1"
+5    android:versionName="0.1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="15"
+9        android:targetSdkVersion="15" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:2:5-67
+11-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:2:22-64
+12    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+12-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:3:5-81
+12-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:3:22-78
+13
+14    <application
+14-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:4:5-16:19
+15        android:allowBackup="false"
+15-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:4:105-132
+16        android:debuggable="true"
+17        android:extractNativeLibs="true"
+18        android:hardwareAccelerated="false"
+18-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:4:133-168
+19        android:label="Haven"
+19-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:4:18-39
+20        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" >
+20-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:4:40-104
+21        <activity
+21-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:5:9-12:20
+22            android:name="be.kjellknapen.haven.HavenActivity"
+22-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:5:19-48
+23            android:configChanges="keyboardHidden|orientation|screenSize"
+23-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:5:87-148
+24            android:exported="true"
+24-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:5:181-204
+25            android:launchMode="singleTask"
+25-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:5:149-180
+26            android:screenOrientation="landscape" >
+26-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:5:49-86
+27            <intent-filter>
+27-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:6:13-11:29
+28                <action android:name="android.intent.action.MAIN" />
+28-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:7:17-69
+28-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:7:25-66
+29
+30                <category android:name="android.intent.category.LAUNCHER" />
+30-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:8:17-77
+30-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:8:27-74
+31                <category android:name="android.intent.category.HOME" />
+31-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:9:17-73
+31-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:9:27-70
+32                <category android:name="android.intent.category.DEFAULT" />
+32-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:10:17-76
+32-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:10:27-73
+33            </intent-filter>
+34        </activity>
+35
+36        <receiver
+36-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:13:9-15:20
+37            android:name="be.kjellknapen.haven.HavenBootReceiver"
+37-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:13:19-52
+38            android:exported="true" >
+38-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:13:53-76
+39            <intent-filter>
+39-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:14:13-106
+40                <action android:name="android.intent.action.BOOT_COMPLETED" />
+40-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:14:28-90
+40-->/Users/kjellknapen/code/haven/android/app/src/main/AndroidManifest.xml:14:36-87
+41            </intent-filter>
+42        </receiver>
+43    </application>
+44
+45</manifest>
